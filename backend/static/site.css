@@ -19,7 +19,7 @@ body {
   max-width: 70rem;
   margin: 2rem auto;
   padding: 0 1rem;
-  line-height: 1.25;
+  line-height: 1.375;
   background-color: #ffffff;
   color: #061f00;
   font-size: 0.875rem;
@@ -368,6 +368,9 @@ figcaption {
 }
 .exhibition-description {
   text-align: justify;
+}
+.exhibition-artist {
+  white-space: nowrap;
 }
 .exhibition-column h2 {
   font-family: "Public Sans", sans-serif;
