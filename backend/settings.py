@@ -90,6 +90,9 @@ INSTALLED_APPS = [
     'exhibitions'
 ]
 
+if DEBUG:
+    INSTALLED_APPS.append('django_browser_reload')
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -108,6 +111,9 @@ MIDDLEWARE = [
     'cms.middleware.language.LanguageCookieMiddleware',
 
 ]
+
+if DEBUG:
+    MIDDLEWARE.append('django_browser_reload.middleware.BrowserReloadMiddleware')
 
 AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
@@ -156,6 +162,8 @@ CMS_TEMPLATES = [
     ('minimal.html', 'Minimal template'),
 
     ('site_page.html', 'Standard Page'),
+
+    ('site_page_grid.html', 'Standard Page with Responsive Grid'),
 
     ('site_home.html', 'Home Page'),
 

@@ -10,6 +10,7 @@ services:
     env_file: .env-local
     environment:
       DATABASE_SSL_REQUIRE: "false"
+      DEBUG: "true"
     networks:
       - djangocmsnet
     depends_on:

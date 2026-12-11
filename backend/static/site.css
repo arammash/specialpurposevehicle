@@ -35,7 +35,11 @@ header {
   margin-bottom: 2rem;
 }
 .contact {
+  font-family: "Faster One", system-ui;
   text-decoration: none;
+}
+.site-footer-contact {
+  margin-top: 1.5rem;
 }
 nav a {
   text-decoration: none;
@@ -261,6 +265,52 @@ nav .has-dropdown.dropdown-open > .nav-dropdown {
   width: 100%;
   margin: 0 auto;
 }
+.image-carousel--controls-below .image-carousel__controls {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.image-carousel--controls-below .image-carousel__arrow {
+  position: static;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 2rem/1 Georgia, serif;
+}
+.image-carousel__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+.image-carousel__dot {
+  display: grid;
+  width: 1.5rem;
+  height: 2rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.image-carousel__dot span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.image-carousel__dot.is-active span {
+  background: currentColor;
+}
 .image-carousel__slide {
   margin: 0;
 }
@@ -349,14 +399,20 @@ img {
   height: min(72vh, 52rem);
   object-fit: cover;
 }
-.row { 
-  display: flex; 
-  gap: 2rem; 
-  flex-wrap: wrap; 
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
 }
-.row > .col { flex: 1 1 16rem; }
+.home-grid__column {
+  min-width: 0;
+}
 
 @media (max-width: 760px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
   .artist-profile-top {
     grid-template-columns: 1fr;
   }

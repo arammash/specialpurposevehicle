@@ -4,6 +4,7 @@ charset-normalizer==3.4.2
 dj-database-url==3.0.1
 Django==4.2.23
 django-cms>=4.0
+django-browser-reload==1.21.0
 django-filer
 django-parler
 django-treebeard

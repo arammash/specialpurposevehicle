@@ -8,10 +8,13 @@ from django.apps import apps
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('home/', RedirectView.as_view(url='/', permanent=False), name='home-alias'),
-
-    # Django CMS URLs catch-all at root
-    path('', include('cms.urls')),
 ]
+
+if settings.DEBUG:
+    urlpatterns.append(path('__reload__/', include('django_browser_reload.urls')))
+
+# Django CMS URLs catch-all at root
+urlpatterns.append(path('', include('cms.urls')))
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -38,7 +38,7 @@
 
       {% if carousel_images %}
         <section class="image-gallery artist-gallery" aria-label="{{ artist.name }} image gallery">
-          <div class="image-carousel" data-image-carousel>
+          <div class="image-carousel image-carousel--controls-below" data-image-carousel>
             <div class="image-carousel__slides">
               {% for image in carousel_images %}
                 <figure class="image-carousel__slide{% if forloop.first %} is-active{% endif %}"{% if not forloop.first %} hidden{% endif %}>
@@ -54,8 +54,15 @@
               {% endfor %}
             </div>
             {% if carousel_images|length > 1 %}
-              <button class="image-carousel__arrow image-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Previous image">‹</button>
-              <button class="image-carousel__arrow image-carousel__arrow--next" type="button" data-carousel-next aria-label="Next image">›</button>
+              <div class="image-carousel__controls" role="group" aria-label="Gallery navigation">
+                <button class="image-carousel__arrow image-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Previous image">‹</button>
+                <div class="image-carousel__pagination" role="group" aria-label="Choose an image">
+                  {% for image in carousel_images %}
+                    <button class="image-carousel__dot{% if forloop.first %} is-active{% endif %}" type="button" data-carousel-slide="{{ forloop.counter0 }}" aria-label="Show image {{ forloop.counter }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button>
+                  {% endfor %}
+                </div>
+                <button class="image-carousel__arrow image-carousel__arrow--next" type="button" data-carousel-next aria-label="Next image">›</button>
+              </div>
             {% endif %}
           </div>
         </section>

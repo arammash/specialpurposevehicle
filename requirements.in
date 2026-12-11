@@ -22,6 +22,9 @@ djangocms-admin-style>=3.2.2
 # the next-gen text editor
 djangocms-text
 
+# browser auto-reload during local development
+django-browser-reload
+
 
 # optional django CMS frontend
 djangocms-frontend

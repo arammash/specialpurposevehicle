@@ -81,6 +81,18 @@ The project uses a django best practise two step approach, freezing all dependen
 Features
 ########
 
+Responsive CMS page layouts
+===========================
+
+Choose **Standard Page with Responsive Grid** in a page's template settings to use the django CMS Frontend
+Grid Container, Grid Row, and Grid Column plugins. Set column widths at the available breakpoints to control
+when columns stack on smaller screens. The template loads the Bootstrap 5 grid stylesheet without changing
+the styling of existing standard pages.
+
+Automatic browser reload is enabled for local Docker development. Start the site with ``docker compose up``;
+changes to Python, templates, and static files reload the browser automatically. This is enabled only when
+Django's ``DEBUG`` setting is true; the local Compose service sets it for you.
+
 Static Files with Whitenoise
 ============================
 
