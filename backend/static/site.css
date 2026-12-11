@@ -19,9 +19,13 @@ body {
   max-width: 70rem;
   margin: 2rem auto;
   padding: 0 1rem;
-  line-height: 1.5;
+  line-height: 1.25;
   background-color: #ffffff;
   color: #061f00;
+  font-size: 0.875rem;
+}
+p {
+  margin-block: 0.75em;
 }
 h1 { 
   font-family: "Faster One", system-ui;
@@ -361,6 +365,9 @@ figcaption {
   font-family: "IBM Plex Mono", monospace;
   font-weight: 300;
   text-align: center;
+}
+.exhibition-description {
+  text-align: justify;
 }
 .exhibition-column h2 {
   font-family: "Public Sans", sans-serif;

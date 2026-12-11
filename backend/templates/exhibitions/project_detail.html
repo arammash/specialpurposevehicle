@@ -15,7 +15,6 @@
   <p>{{ object.start_date|date:"j F Y" }}{% if object.end_date %} to {{ object.end_date|date:"j F Y" }}{% endif %}</p>
   {% if object.location %}<p>{{ object.location }}</p>{% endif %}
   <p>{% for a in object.artists.all %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
-  {{ object.text|linebreaks }}
   {% with gallery_images=object.images.all %}
     {% if gallery_images %}
       <section class="image-gallery" aria-label="{{ object.title }} image gallery">
@@ -49,5 +48,8 @@
       </section>
     {% endif %}
   {% endwith %}
+  <div class="exhibition-description">
+    {{ object.text|linebreaks }}
+  </div>
 </article>
 {% endblock %}
